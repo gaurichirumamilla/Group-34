@@ -1,23 +1,44 @@
+import copy
+
 import pygame
 from sudoku_generator import SudokuGenerator
 from cell import Cell
 class Board:
 
-    def __init__(self, width, height, screen, board):
+    def __init__(self, width, height, screen, removed_cells):
         self.width = width
         self.height = height
         self.screen = screen
         self.use_width = int(self.width / 9)
         self.use_height = int(self.height / 9)
         self.cell_array = None
-        self.board = board
+        self.sudoku_generator = SudokuGenerator(9,removed_cells)
+        self.solution_board = copy.deepcopy(self.generate_solution_sudoku())
+        self.user_board = self.generate_user_board()
+        self.original_board= copy.deepcopy(self.user_board)
+
+
+    def reset_board(self):
+        self.user_board = copy.deepcopy(self.original_board)
+        self.cell_array = None
+
+
+
+    def generate_solution_sudoku(self):
+        self.sudoku_generator.fill_values()
+        return self.sudoku_generator.get_board()
+
+    def generate_user_board(self):
+        self.sudoku_generator.remove_cells()
+        return self.sudoku_generator.get_board()
+
 
     def draw(self):
         if self.cell_array is None:
             self.cell_array = [[None for _ in range(9)] for _ in range(9)]
             for i in range(1,10):
                 for j in range(1,10):
-                    cell_obj = Cell(self.board[i-1][j-1],i,j,self.screen)
+                    cell_obj = Cell(self.user_board[i-1][j-1],i,j,self.screen)
                     cell_obj.draw(self.use_width,self.use_height)
                     self.cell_array[i-1][j-1] = cell_obj
         else:
@@ -33,19 +54,34 @@ class Board:
                         selected_col = j
                         cell_selected= cell_obj
             if cell_selected != None:
-                if cell_selected.value == 0:
                     cell_selected.draw(self.use_width, self.use_height, True)
 
     def set_cell_value(self,row,col,value):
+        number_board= self.sudoku_generator.get_board()
+        number_board[row-1][col-1] = int(value)
+        self.sudoku_generator.board = number_board
         cell_obj= self.cell_array[row-1][col-1]
         cell_obj.set_sketched_value(value)
         cell_obj.selected = False
+
+    def check_sketched(self,row, col):
+        return self.cell_array[row-1][col-1].isSketched
+
+    def deselect(self,row, col):
+        cell_obj = self.cell_array[row - 1][col - 1]
+        if cell_obj.isSketched:
+            cell_obj.draw(self.use_width, self.use_height, False)
+            cell_obj.selected = False
+            self.cell_array[row - 1][col - 1] = cell_obj
+        return cell_obj.isSketched
+
 
 
     def select(self, row, col):
         cell_obj = self.cell_array[row-1][col-1]
         if cell_obj.isSketched:
             cell_obj.draw(self.use_width,self.use_height,True)
+            cell_obj.selected = True
             self.cell_array[row-1][col-1] = cell_obj
         return cell_obj.isSketched
 
@@ -69,12 +105,8 @@ class Board:
                     return False
         return True
 
-    def check_board(self, sudoku_generator):
-        for i in range(0,9):
-            for j in range(0,9):
-                if not sudoku_generator.isvalid(i+1,j+1, self.cell_array[i][j].value ):
-                    return False
-        return True
+    def check_board(self):
+        return self.solution_board == self.sudoku_generator.get_board()
 
 
 

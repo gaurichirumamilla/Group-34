@@ -29,7 +29,7 @@ class Cell:
         left_line_bold = 1
         top_line_bold = 1
         bottom_line_bold = 1
-        color = (255,255,255)
+        color = (0,0,0)
         if self.col == 3 or self.col == 6 or self.col == 9:
             right_line_bold= 5
         if self.col == 1:
@@ -61,9 +61,9 @@ class Cell:
         font = pygame.font.SysFont("Arial", 28)
         if self.value != 0:
             if not self.isSketched:
-                color = (255,255,255)
+                color = (0,0,0)
             elif self.isSketched:
-                color = (50, 50, 50)
+                color = (100, 100, 100)
             text = font.render(str(self.value), True, color)
             center_x = x_pos1 + width/2
             center_y = y_pos1 + height/2
