@@ -16,10 +16,10 @@ def main():
         gamemode_rect = gamemode_surface.get_rect(center=(400, 200))
 
         winscreen_surface = font.render("Game Won!", True, (0,0,0))
-        winscreen_rect = winscreen_surface.get_rect(center=(400, 150))
+        winscreen_rect = winscreen_surface.get_rect(center=(400, 300))
 
         losescreen_surface = font.render("Game Over :(", True, (0,0,0))
-        losescreen_rect = losescreen_surface.get_rect(center=(400, 150))
+        losescreen_rect = losescreen_surface.get_rect(center=(400, 300))
 
 
 
@@ -205,7 +205,7 @@ def main():
             elif screen_mode == "win":
                 screen.blit(winscreen_surface,winscreen_rect)
 
-                exit_rect = pygame.Rect(500, 755, 100, 40)
+                exit_rect = pygame.Rect(300, 350, 200, 60)
                 exit_button = font.render("Exit", True, (0,0,0))
                 exit_text = exit_button.get_rect(center=exit_rect.center)
                 pygame.draw.rect(screen, default_color, exit_rect, border_radius=10)
@@ -214,7 +214,7 @@ def main():
             elif screen_mode == "lose":
                 screen.blit(losescreen_surface, losescreen_rect)
 
-                restart_rect = pygame.Rect(350, 755, 100, 40)
+                restart_rect = pygame.Rect(350, 350, 200, 60)
                 restart_button = font.render("Restart", True, (0,0,0))
                 restart_text = restart_button.get_rect(center=restart_rect.center)
                 pygame.draw.rect(screen, default_color, restart_rect, border_radius=10)
