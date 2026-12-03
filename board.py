@@ -86,7 +86,7 @@ class Board:
         return cell_obj.isSketched
 
     def click(self, x, y):
-        if 0 < x < self.width and 0 < y < self.height:
+        if 0 < x < self.use_width * 9 and 0 < y < self.use_height * 9:
             answer_col = x / self.use_width
             col = answer_col + 1
             answer_row = y / self.use_height
@@ -97,6 +97,7 @@ class Board:
 
     def clear(self, row, col):
         self.cell_array[row-1][col-1].set_cell_value(0)
+        self.sudoku_generator.board[row-1][col-1] = 0
 
     def is_full(self):
         for i in range(0,9):
