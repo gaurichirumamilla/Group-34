@@ -20,6 +20,7 @@ class Board:
 
     def reset_board(self):
         self.user_board = copy.deepcopy(self.original_board)
+        self.sudoku_generator.board = self.user_board
         self.cell_array = None
 
 
