@@ -63,15 +63,15 @@ def main():
                         elif screen_mode == "welcome" and rect_hard.collidepoint(event.pos):
                             screen_mode = "game"
                             game_mode = "hard"
-                        elif screen_mode != "welcome" and reset_rect.collidepoint(event.pos):
+                        elif screen_mode == "game" and reset_rect.collidepoint(event.pos):
                            sudoku_board.reset_board()
                            sudoku_board.draw()
-                        elif screen_mode != "welcome" and restart_rect.collidepoint(event.pos):
+                        elif screen_mode in ("game", "lose") and restart_rect.collidepoint(event.pos):
                            screen_mode= "welcome"
                            sudoku_board = None
-                        elif screen_mode != "welcome" and exit_rect.collidepoint(event.pos):
+                        elif screen_mode in ("game", "win") and exit_rect.collidepoint(event.pos):
                             running= False
-                        elif screen_mode != "welcome":
+                        elif screen_mode == "game":
                             mouse_pos = pygame.mouse.get_pos()
                             if mouse_pos != ():
                                 selected_cell = sudoku_board.click(mouse_pos[0], mouse_pos[1])
@@ -89,7 +89,7 @@ def main():
                                     pygame.display.flip()
 
                 elif event.type == pygame.KEYDOWN:
-                    if selected_row != 0 and selected_col != 0:
+                    if screen_mode == "game" and selected_row != 0 and selected_col != 0:
 
                         if pygame.K_1 <= event.key <= pygame.K_9:
                             sudoku_board.set_cell_value(selected_row, selected_col, event.key-pygame.K_0)
