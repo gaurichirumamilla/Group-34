@@ -79,12 +79,16 @@ class Board:
 
 
     def select(self, row, col):
+        if not (1 <= row <= 9 and 1 <= col <= 9):
+            return False
+        for cell_row in self.cell_array:
+            for cell in cell_row:
+                cell.selected = False
         cell_obj = self.cell_array[row-1][col-1]
-        if cell_obj.isSketched:
-            cell_obj.draw(self.use_width,self.use_height,True)
-            cell_obj.selected = True
-            self.cell_array[row-1][col-1] = cell_obj
-        return cell_obj.isSketched
+        cell_obj.selected = True
+        return True
+
+    
 
     def click(self, x, y):
         if 0 < x < self.use_width * 9 and 0 < y < self.use_height * 9:
