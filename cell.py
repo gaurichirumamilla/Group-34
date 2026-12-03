@@ -6,18 +6,23 @@ class Cell:
         self.col = col
         self.screen = screen
         self.sketched_value = 0
+        
         if value != 0:
             self.isSketched = False
         else:
             self.isSketched = True
+            
         self.selected = False
 
     def set_cell_value(self,value):
-        self.value = value
+        if self.isSketched:
+            self.value = value
+            self.sketched_value = 0
+        
 
     def set_sketched_value(self,value):
-        self.value = value
-        self.isSketched = True
+        if self.isSketched:
+            self.sketched_value = value
 
     def draw(self, width, height, selected= False):
         x_pos1 = (self.col - 1) * width
@@ -59,15 +64,18 @@ class Cell:
         pygame.draw.line(self.screen, color, (x_pos2, y_pos1), (x_pos2, y_pos2), right_line_bold)
 
         font = pygame.font.SysFont("Arial", 28)
+        sketch_font = pygame.font.SysFont("Arial", 18)
         if self.value != 0:
-            if not self.isSketched:
-                color = (0,0,0)
-            elif self.isSketched:
-                color = (100, 100, 100)
-            text = font.render(str(self.value), True, color)
+            text = font.render(str(self.value), True, (0, 0, 0))
             center_x = x_pos1 + width/2
             center_y = y_pos1 + height/2
             text_rect = text.get_rect(center=(center_x, center_y))
             self.screen.blit(text, text_rect)
+
+        if self.sketched_value != 0:
+            sketch_text = sketch_font.render(
+                str(self.sketched_value), True, (100, 100, 100)
+            )
+            self.screen.blit(sketch_text, (x_pos1 + 8, y_pos1+5))
 
 
