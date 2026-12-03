@@ -97,6 +97,7 @@ class Board:
 
     def clear(self, row, col):
         self.cell_array[row-1][col-1].set_cell_value(0)
+        self.sudoku_generator.board[row-1][col-1] = 0
 
     def is_full(self):
         for i in range(0,9):

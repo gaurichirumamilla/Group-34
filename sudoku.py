@@ -105,6 +105,9 @@ def main():
                                 else:
                                     screen_mode= "lose"
 
+                        elif event.key == pygame.K_BACKSPACE or event.key == pygame.K_DELETE:
+                            sudoku_board.clear(selected_row, selected_col)
+
                         elif event.key == pygame.K_UP:
                             if selected_row > 1 and sudoku_board.check_sketched(selected_row-1, selected_col):
                                 sudoku_board.deselect(selected_row, selected_col)
