@@ -75,6 +75,8 @@ def main():
                             mouse_pos = pygame.mouse.get_pos()
                             if mouse_pos != ():
                                 selected_cell = sudoku_board.click(mouse_pos[0], mouse_pos[1])
+                                if selected_cell is None:
+                                    continue
 
                                 if selected_row != 0 and selected_col != 0:
                                     sudoku_board.deselect(selected_row, selected_col)
@@ -104,7 +106,7 @@ def main():
                                     screen_mode= "lose"
 
                         elif event.key == pygame.K_UP:
-                            if sudoku_board.check_sketched(selected_row-1, selected_col):
+                            if selected_row > 1 and sudoku_board.check_sketched(selected_row-1, selected_col):
                                 sudoku_board.deselect(selected_row, selected_col)
                                 sudoku_board.draw()
                                 pygame.display.flip()
@@ -116,7 +118,7 @@ def main():
                                     pygame.display.flip()
 
                         elif event.key == pygame.K_DOWN:
-                            if sudoku_board.check_sketched(selected_row + 1, selected_col):
+                            if selected_row < 9 and sudoku_board.check_sketched(selected_row + 1, selected_col):
                                 sudoku_board.deselect(selected_row, selected_col)
                                 sudoku_board.draw()
                                 pygame.display.flip()
@@ -128,7 +130,7 @@ def main():
                                     pygame.display.flip()
 
                         elif event.key == pygame.K_LEFT:
-                            if sudoku_board.check_sketched(selected_row, selected_col - 1):
+                            if selected_col > 1 and sudoku_board.check_sketched(selected_row, selected_col - 1):
                                 sudoku_board.deselect(selected_row, selected_col)
                                 sudoku_board.draw()
                                 pygame.display.flip()
@@ -140,7 +142,7 @@ def main():
                                     pygame.display.flip()
 
                         elif event.key == pygame.K_RIGHT:
-                            if sudoku_board.check_sketched(selected_row, selected_col + 1):
+                            if selected_col < 9 and sudoku_board.check_sketched(selected_row, selected_col + 1):
                                 sudoku_board.deselect(selected_row, selected_col)
                                 sudoku_board.draw()
                                 pygame.display.flip()

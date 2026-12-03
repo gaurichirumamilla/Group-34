@@ -86,7 +86,7 @@ class Board:
         return cell_obj.isSketched
 
     def click(self, x, y):
-        if 0 < x < self.width and 0 < y < self.height:
+        if 0 < x < self.use_width * 9 and 0 < y < self.use_height * 9:
             answer_col = x / self.use_width
             col = answer_col + 1
             answer_row = y / self.use_height
