@@ -82,6 +82,12 @@ class Board:
         value = cell_obj.sketched_value
         cell_obj.set_cell_value(value)
 
+        self.user_board[row-1][col-1] = value
+        self.sudoku_generator.board[row-1][col-1] = value
+
+        return True
+        
+
     def check_sketched(self,row, col):
         return self.cell_array[row-1][col-1].isSketched
 
@@ -150,7 +156,10 @@ class Board:
         for row in board: 
             if set(row) != required:
                 return False
-            for col in range(9):
+        for col in range(9):
+            values = []
+
+            for row in range(9):
                 values.append(board[row][col])
 
             if set(values) != required:
@@ -164,7 +173,7 @@ class Board:
                     for col in range(col_start, col_start + 3):
                         values.append(board[row][col])
                         
-                if set(value) != required:
+                if set(values) != required:
                     return False
 
         return True
