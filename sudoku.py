@@ -54,25 +54,45 @@ def main():
                     # 2. Check if it was the left mouse button (1 = left, 2 = middle, 3 = right)
                     if event.button == 1:
                         # 3. Check if the click happened inside your button's Rect
-                        if screen_mode == "welcome" and rect_easy.collidepoint(event.pos):
-                            screen_mode= "game"
-                            game_mode= "easy"
-                        elif screen_mode == "welcome" and rect_medium.collidepoint(event.pos):
+                        if screen_mode == "welcome" and (
+                            rect_easy.collidepoint(event.pos)
+                            or rect_medium.collidepoint(event.pos)
+                            or rect_hard.collidepoint(event.pos)
+                        ):
+              
+                            if rect_easy.collidepoint(event.pos):
+                                game_mode = "easy"
+                                removed_cells = 30
+                            elif rect_medium.collidepoint(event.pos):
+                                game_mode = "medium"
+                                removed_cells = 40
+                            else: 
+                                game_mode = "hard"
+                                removed_cells = 50
+                            
+                            sudoku_board = Board(750, 750, screen, removed_cells)
+                            sudoku_board.draw()
+
+                            reset_rect = pygame.Rect(200, 755, 100, 40)
+                            restart_rect = pygame.Rect(350, 755, 100, 40)
+                            exit_rect = pygame.Rect(500, 755, 100, 40)
+
                             screen_mode = "game"
-                            game_mode = "medium"
-                        elif screen_mode == "welcome" and rect_hard.collidepoint(event.pos):
-                            screen_mode = "game"
-                            game_mode = "hard"
+              
                         elif screen_mode == "game" and reset_rect.collidepoint(event.pos):
-                           sudoku_board.reset_board()
-                           sudoku_board.draw()
+                            sudoku_board.reset_board()
+                            selected_row = 0
+                            selected_col = 0
+                            sudoku_board.draw()
                         elif screen_mode in ("game", "lose") and restart_rect.collidepoint(event.pos):
-                           screen_mode= "welcome"
-                           sudoku_board = None
+                            screen_mode= "welcome"
+                            sudoku_board = None
+                            selected_row = 0
+                            selected_col = 0
                         elif screen_mode in ("game", "win") and exit_rect.collidepoint(event.pos):
                             running= False
                         elif screen_mode == "game":
-                            mouse_pos = pygame.mouse.get_pos()
+                            mouse_pos = event.pos
                             if mouse_pos != ():
                                 selected_cell = sudoku_board.click(mouse_pos[0], mouse_pos[1])
                                 if selected_cell is None:
@@ -95,21 +115,22 @@ def main():
 
                         if pygame.K_1 <= event.key <= pygame.K_9:
                             sudoku_board.set_cell_value(selected_row, selected_col, event.key-pygame.K_0)
-                            selected_row = 0
-                            selected_col = 0
-                            sudoku_board.draw()
-                            if sudoku_board.is_full():
-                                if sudoku_board.check_board():
-                                    screen_mode= "win"
-
-                                else:
-                                    screen_mode= "lose"
+                          
+                        elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                            if sudoku_board.place_number(selected_row, selected_col):
+                                if sudoku_board.is_full():
+                                    if sudoku_board.check_board():
+                                        exit_rect = pygame.Rect(300, 350, 200, 60)
+                                        screen_mode= "win"
+                                    else:
+                                        restart_rect = pygame.Rect(350, 350, 200, 60)
+                                        screen_mode= "lose"
 
                         elif event.key == pygame.K_BACKSPACE or event.key == pygame.K_DELETE:
                             sudoku_board.clear(selected_row, selected_col)
 
                         elif event.key == pygame.K_UP:
-                            if selected_row > 1 and sudoku_board.check_sketched(selected_row-1, selected_col):
+                            if selected_row > 1:
                                 sudoku_board.deselect(selected_row, selected_col)
                                 sudoku_board.draw()
                                 pygame.display.flip()
@@ -121,7 +142,7 @@ def main():
                                     pygame.display.flip()
 
                         elif event.key == pygame.K_DOWN:
-                            if selected_row < 9 and sudoku_board.check_sketched(selected_row + 1, selected_col):
+                            if selected_row < 9:
                                 sudoku_board.deselect(selected_row, selected_col)
                                 sudoku_board.draw()
                                 pygame.display.flip()
@@ -133,7 +154,7 @@ def main():
                                     pygame.display.flip()
 
                         elif event.key == pygame.K_LEFT:
-                            if selected_col > 1 and sudoku_board.check_sketched(selected_row, selected_col - 1):
+                            if selected_col > 1:
                                 sudoku_board.deselect(selected_row, selected_col)
                                 sudoku_board.draw()
                                 pygame.display.flip()
@@ -145,7 +166,7 @@ def main():
                                     pygame.display.flip()
 
                         elif event.key == pygame.K_RIGHT:
-                            if selected_col < 9 and sudoku_board.check_sketched(selected_row, selected_col + 1):
+                            if selected_col < 9:
                                 sudoku_board.deselect(selected_row, selected_col)
                                 sudoku_board.draw()
                                 pygame.display.flip()
@@ -178,16 +199,6 @@ def main():
                 screen.blit(button_hard, hard_text)
 
             elif screen_mode == "game":
-                if game_mode == "easy":
-                    if sudoku_board is None:
-                        sudoku_board= Board(750, 750, screen,30)
-                elif game_mode == "medium":
-                    if sudoku_board is None:
-                        sudoku_board = Board(750, 750, screen, 40)
-                elif game_mode == "hard":
-                    if sudoku_board is None:
-                        sudoku_board = Board(750, 750, screen, 50)
-
                 sudoku_board.draw()
 
                 reset_rect = pygame.Rect(200, 755, 100, 40)
@@ -230,7 +241,6 @@ def main():
 
     finally:
         pygame.quit()
-
-
 if __name__ == "__main__":
     main()
+
